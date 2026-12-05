@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "DevArts Lab shared Renovate preset. Adopt per repo: \"extends\": [\"github>DevArtsLab/renovate-config\"]",
+  "extends": ["config:recommended"],
+  "rangeStrategy": "bump",
+  "timezone": "America/New_York",
+  "schedule": ["before 6am on Monday"],
+  "minimumReleaseAge": "1 day",
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "chore(deps)",
+  "packageRules": [
+    {
+      "description": "packageManager stays manual: `pnpm-fleet pin` is the single fleet re-pin path",
+      "matchDepTypes": ["packageManager"],
+      "enabled": false
+    },
+    {
+      "groupName": "minor and patch",
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumGroupSize": 2
+    }
+  ]
+}
