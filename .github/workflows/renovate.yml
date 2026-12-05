@@ -34,13 +34,16 @@ jobs:
           DRY="${{ inputs.dry_run != 'off' && inputs.dry_run || '' }}"
           REPOS="${{ inputs.repositories || '' }}"
           [ -n "$DRY" ] && echo "RENOVATE_DRY_RUN=$DRY" >> "$GITHUB_ENV"
-          [ -n "$REPOS" ] && echo "RENOVATE_REPOSITORIES=$REPOS" >> "$GITHUB_ENV"
-          true
+          if [ -n "$REPOS" ]; then
+            echo "RENOVATE_REPOSITORIES=$REPOS" >> "$GITHUB_ENV"
+            echo "RENOVATE_AUTODISCOVER=false" >> "$GITHUB_ENV"
+          else
+            echo "RENOVATE_AUTODISCOVER=true" >> "$GITHUB_ENV"
+          fi
 
       - uses: renovatebot/github-action@v48.0.1
         env:
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
-          RENOVATE_AUTODISCOVER: "true"
           RENOVATE_AUTODISCOVER_FILTER: "DevArtsLab/*"
           RENOVATE_ONBOARDING_CONFIG: '{"extends":["github>DevArtsLab/renovate-config"]}'
           RENOVATE_REQUIRE_CONFIG: "ignored"
