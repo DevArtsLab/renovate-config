@@ -18,6 +18,20 @@
       "groupName": "minor and patch",
       "matchUpdateTypes": ["minor", "patch"],
       "minimumGroupSize": 2
+    },
+    {
+      "description": "python deps update pyproject + uv.lock together (pep621/uv managers)",
+      "matchManagers": ["pep621", "uv"],
+      "groupName": "python dependencies"
+    },
+    {
+      "description": "python version files (.python-version, requires-python)",
+      "matchManagers": ["pyenv"],
+      "groupName": "python toolchain"
     }
-  ]
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on Monday"]
+  }
 }
